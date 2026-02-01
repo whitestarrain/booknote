@@ -1,0 +1,925 @@
+* 图解大模型_生成式AI原理与实战 -- Jay Alammar, Maarten Grootendorst, [沙特] 杰伊 阿拉马尔, -- 2025 -- 人民邮电出版社 -- 9787115670830 -- 6b3e4aa27f358175ab8033177bde84cf -- Anna’s Archive
+:PROPERTIES:
+:NOTER_DOCUMENT: books/图解大模型_生成式AI原理与实战 -- Jay Alammar, Maarten Grootendorst, [沙特] 杰伊 阿拉马尔, -- 2025 -- 人民邮电出版社 -- 9787115670830 -- 6b3e4aa27f358175ab8033177bde84cf -- Anna’s Archive.pdf
+:END:
+** Skeleton
+*** 封面
+:PROPERTIES:
+:NOTER_PAGE: 1
+:END:
+*** 内容介绍
+:PROPERTIES:
+:NOTER_PAGE: 2
+:END:
+*** 扉页
+:PROPERTIES:
+:NOTER_PAGE: 3
+:END:
+*** 版权声明
+:PROPERTIES:
+:NOTER_PAGE: 5
+:END:
+*** O'Reilly Media, Inc.介绍
+:PROPERTIES:
+:NOTER_PAGE: 6
+:END:
+*** 目录
+:PROPERTIES:
+:NOTER_PAGE: 7
+:END:
+*** 对本书的赞誉
+:PROPERTIES:
+:NOTER_PAGE: 13
+:END:
+*** 对本书中文版的赞誉
+:PROPERTIES:
+:NOTER_PAGE: 15
+:END:
+*** 译者序
+:PROPERTIES:
+:NOTER_PAGE: 17
+:END:
+*** 第一部分 理解语言模型
+:PROPERTIES:
+:NOTER_PAGE: 33
+:END:
+**** 第1章 大语言模型简介
+:PROPERTIES:
+:NOTER_PAGE: 35
+:END:
+***** 1.1　什么是语言人工智能
+:PROPERTIES:
+:NOTER_PAGE: 36
+:END:
+***** 1.2　语言人工智能的近期发展史
+:PROPERTIES:
+:NOTER_PAGE: 36
+:END:
+****** 1.2.1　将语言表示为词袋模型
+:PROPERTIES:
+:NOTER_PAGE: 37
+:END:
+词袋模型，分词后创建词表，统计句子中词出现的次数，作为一个向量标识
+词袋模型现在仍可以和最新模型结合使用。
+****** 1.2.2　用密集向量嵌入获得更好的表示
+:PROPERTIES:
+:NOTER_PAGE: 39
+:END:
+使用神经网络训练word2vec(词向量)，生成词嵌入(embedding)表示文本含义，embedding是数据的向量表示形式。
+通过学习词与词之间的关系，两个词各自的相邻词集合有更大的交集，它们的词嵌入向量就会更接近，反之亦然。
+****** 1.2.3　嵌入的类型
+:PROPERTIES:
+:NOTER_PAGE: 41
+:END:
+词嵌入、句子嵌入、文档嵌入、词元（token）嵌入
+****** 1.2.4　使用注意力机制编解码上下文
+:PROPERTIES:
+:NOTER_PAGE: 42
+:ID:       1497836a-711f-47cd-b09e-ab55e5e1743a
+:END:
+
+#+DOWNLOADED: screenshot @ 2026-02-01 23:04:15
+[[file:image/图解大模型_生成式AI原理与实战_--_Jay_Alammar,_Maarten_Grootendorst,_\[沙特\]_杰伊_阿拉马尔,_--_2025_--_人民邮电出版社_--_9787115670830_--_6b3e4aa27f358175ab8033177bde84cf_--_Anna’s_Archive/2026-02-01_23-04-15_screenshot.png]]
+RNN 解码器和编码器进行翻译
+
+
+#+DOWNLOADED: screenshot @ 2026-02-01 23:06:27
+[[file:image/图解大模型_生成式AI原理与实战_--_Jay_Alammar,_Maarten_Grootendorst,_\[沙特\]_杰伊_阿拉马尔,_--_2025_--_人民邮电出版社_--_9787115670830_--_6b3e4aa27f358175ab8033177bde84cf_--_Anna’s_Archive/2026-02-01_23-06-27_screenshot.png]]
+
+针对长句子，提出了注意力机制，具有相似含义的词有更高的注意力权重。
+
+****** 1.2.5　“Attention Is All You Need”
+:PROPERTIES:
+:NOTER_PAGE: 45
+:ID:       0540836c-7b40-4a9b-a3c8-07f82083afa2
+:END:
+
+#+DOWNLOADED: screenshot @ 2026-02-01 23:13:11
+[[file:image/图解大模型_生成式AI原理与实战_--_Jay_Alammar,_Maarten_Grootendorst,_\[沙特\]_杰伊_阿拉马尔,_--_2025_--_人民邮电出版社_--_9787115670830_--_6b3e4aa27f358175ab8033177bde84cf_--_Anna’s_Archive/2026-02-01_23-13-11_screenshot.png]]
+
+#+DOWNLOADED: screenshot @ 2026-02-01 23:07:40
+[[file:image/图解大模型_生成式AI原理与实战_--_Jay_Alammar,_Maarten_Grootendorst,_\[沙特\]_杰伊_阿拉马尔,_--_2025_--_人民邮电出版社_--_9787115670830_--_6b3e4aa27f358175ab8033177bde84cf_--_Anna’s_Archive/2026-02-01_23-07-40_screenshot.png]]
+
+原始的 Transformer 论文将注意力分为自注意力和交叉注意力。自注意力表示解码器层在生成一个词元时，与它之前已经生成的词元序列之间的关系，以及编码器层处理的输入序列内部的关系；而交叉注意力表示编码器层处理的输入序列和解码器层处理的输出序列之间的关系。从 GPT 开始，如今的大模型几乎都采用仅解码器架构，这意味着它们只使用自注意力机制。——译者注
+
+编码器：自注意力+前反馈神经网络
+
+#+DOWNLOADED: screenshot @ 2026-02-01 23:12:12
+[[file:image/图解大模型_生成式AI原理与实战_--_Jay_Alammar,_Maarten_Grootendorst,_\[沙特\]_杰伊_阿拉马尔,_--_2025_--_人民邮电出版社_--_9787115670830_--_6b3e4aa27f358175ab8033177bde84cf_--_Anna’s_Archive/2026-02-01_23-12-12_screenshot.png]]
+
+#+DOWNLOADED: screenshot @ 2026-02-01 23:10:33
+[[file:image/图解大模型_生成式AI原理与实战_--_Jay_Alammar,_Maarten_Grootendorst,_\[沙特\]_杰伊_阿拉马尔,_--_2025_--_人民邮电出版社_--_9787115670830_--_6b3e4aa27f358175ab8033177bde84cf_--_Anna’s_Archive/2026-02-01_23-10-33_screenshot.png]]
+
+自注意力，每个单词，都会和当前序列的其他单词比较关联关系，每个单词都能获取针对整个序列所有单词的关联关系。
+
+解码器：多一个注意力层，用于关注编码器的输出
+
+#+DOWNLOADED: screenshot @ 2026-02-01 23:23:23
+[[file:image/图解大模型_生成式AI原理与实战_--_Jay_Alammar,_Maarten_Grootendorst,_\[沙特\]_杰伊_阿拉马尔,_--_2025_--_人民邮电出版社_--_9787115670830_--_6b3e4aa27f358175ab8033177bde84cf_--_Anna’s_Archive/2026-02-01_23-23-23_screenshot.png]]
+
+解码器中，加上了编码器相关输出的注意力
+
+#+DOWNLOADED: screenshot @ 2026-02-01 23:23:43
+[[file:image/图解大模型_生成式AI原理与实战_--_Jay_Alammar,_Maarten_Grootendorst,_\[沙特\]_杰伊_阿拉马尔,_--_2025_--_人民邮电出版社_--_9787115670830_--_6b3e4aa27f358175ab8033177bde84cf_--_Anna’s_Archive/2026-02-01_23-23-43_screenshot.png]]
+
+解码器中的自注意力层会掩码未来的位置，这样在生成输出时就只会关注之前的位置，从而避免信息泄露。
+（指的是训练的时候？）
+
+****** 1.2.6　表示模型：仅编码器模型
+:PROPERTIES:
+:NOTER_PAGE: 48
+:END:
+原始的 Transformer 模型是一个编码器 - 解码器架构，虽然非常适合翻译任务，但难以用于其他任务，比如文本分类。
+
+BERT，给予Transformer的双向编码器，仅编码器架构。
+
+适用于分类任务、聚类任务、语义搜索等。
+
+（编码器，得到embedding，再通过神经网络进行分类？）
+
+在本书中，我们将仅编码器模型称为表示模型（representation model），以区别于仅解码器 模型； 将仅解码器模型称为生成模型（generative model）。需要注意的是，表示模 型和生 成模型的主要区别并不在于底层架构和工作方式。表示模型主要关注语言的表示，例如创 建嵌入，而通常不生成文本；相比之下，生成模型主要关注生成文本，通常不会被训练用 于生成嵌入。
+
+****** 1.2.7　生成模型：仅解码器模型
+:PROPERTIES:
+:NOTER_PAGE: 50
+:ID:       d1ef5241-e157-4f30-be5b-fbf64dfcb91f
+:END:
+仅解码器架构，GPT
+#+DOWNLOADED: screenshot @ 2026-02-01 23:33:24
+[[file:image/图解大模型_生成式AI原理与实战_--_Jay_Alammar,_Maarten_Grootendorst,_\[沙特\]_杰伊_阿拉马尔,_--_2025_--_人民邮电出版社_--_9787115670830_--_6b3e4aa27f358175ab8033177bde84cf_--_Anna’s_Archive/2026-02-01_23-33-24_screenshot.png]]
+
+通过训练，可以得到指令模型、对话模型、补全模型
+
+#+DOWNLOADED: screenshot @ 2026-02-01 23:35:58
+[[file:image/图解大模型_生成式AI原理与实战_--_Jay_Alammar,_Maarten_Grootendorst,_\[沙特\]_杰伊_阿拉马尔,_--_2025_--_人民邮电出版社_--_9787115670830_--_6b3e4aa27f358175ab8033177bde84cf_--_Anna’s_Archive/2026-02-01_23-35-58_screenshot.png]]
+
+
+
+这些补全模型的一个要素是所谓的上下文长度（context length） ，也称为上下文窗口（context window）。如图 1-27 所示，上下文长度代表模型可以处理的最大词元数量。如果我们有较 大的上下文长度，就可以将整个文档传递给 LLM。需要注意的是，由于这些模型的自回归 特性，当生成新的词元时，当前的上下文长度会增加。
+
+****** 1.2.8　生成式AI元年
+:PROPERTIES:
+:NOTER_PAGE: 52
+:END:
+***** 1.3　“LLM”定义的演变
+:PROPERTIES:
+:NOTER_PAGE: 54
+:END:
+由于“LLM”这个术语的定义随着新模型的发布而不断演变，我们需要明确说明它在本 “大”的定义是相对的，今天被认为“大”的模型，明天可能就显得很小了。 书中的含义。 目前同一事物有很多不同的称呼，对我们来说，“LLM”也包括那些不生成文本且可以在 消费级硬件上运行的模型。 因此，除了涵盖生成模型，本书还将介绍参数少于 10 亿且不生成文本的模型。我们将探 索如何使用其他模型，如嵌入模型、表示模型，甚至词袋，来增强 LLM 的能力。
+***** 1.4　LLM的训练范式
+:PROPERTIES:
+:NOTER_PAGE: 54
+:ID:       bee29c2f-e157-48b6-b8d9-735ec6eb635a
+:END:
+
+#+DOWNLOADED: screenshot @ 2026-02-01 23:51:16
+[[file:image/图解大模型_生成式AI原理与实战_--_Jay_Alammar,_Maarten_Grootendorst,_\[沙特\]_杰伊_阿拉马尔,_--_2025_--_人民邮电出版社_--_9787115670830_--_6b3e4aa27f358175ab8033177bde84cf_--_Anna’s_Archive/2026-02-01_23-51-16_screenshot.png]]
+***** 1.5　LLM的应用
+:PROPERTIES:
+:NOTER_PAGE: 55
+:END:
+***** 1.6　开发和使用负责任的LLM
+:PROPERTIES:
+:NOTER_PAGE: 56
+:END:
+***** 1.7　有限的资源就够了
+:PROPERTIES:
+:NOTER_PAGE: 57
+:END:
+***** 1.8　与LLM交互
+:PROPERTIES:
+:NOTER_PAGE: 57
+:END:
+****** 1.8.1　专有模型
+:PROPERTIES:
+:NOTER_PAGE: 58
+:END:
+****** 1.8.2　开源模型
+:PROPERTIES:
+:NOTER_PAGE: 58
+:END:
+****** 1.8.3　开源框架
+:PROPERTIES:
+:NOTER_PAGE: 59
+:END:
+***** 1.9　生成你的第一段文本
+:PROPERTIES:
+:NOTER_PAGE: 60
+:END:
+***** 1.10　小结
+:PROPERTIES:
+:NOTER_PAGE: 62
+:END:
+**** 第2章  词元和嵌入
+:PROPERTIES:
+:NOTER_PAGE: 63
+:END:
+***** 2.1　LLM的分词
+:PROPERTIES:
+:NOTER_PAGE: 64
+:END:
+****** 2.1.1　分词器如何处理语言模型的输入
+:PROPERTIES:
+:NOTER_PAGE: 64
+:END:
+****** 2.1.2　下载和运行LLM
+:PROPERTIES:
+:NOTER_PAGE: 65
+:END:
+****** 2.1.3　分词器如何分解文本
+:PROPERTIES:
+:NOTER_PAGE: 68
+:END:
+****** 2.1.4　词级、子词级、字符级与字节级分词
+:PROPERTIES:
+:NOTER_PAGE: 69
+:END:
+****** 2.1.5　比较训练好的LLM分词器
+:PROPERTIES:
+:NOTER_PAGE: 71
+:END:
+****** 2.1.6　分词器属性
+:PROPERTIES:
+:NOTER_PAGE: 79
+:END:
+***** 2.2　词元嵌入
+:PROPERTIES:
+:NOTER_PAGE: 80
+:END:
+****** 2.2.1　语言模型为其分词器的词表保存嵌入
+:PROPERTIES:
+:NOTER_PAGE: 81
+:END:
+****** 2.2.2　使用语言模型创建上下文相关的词嵌入
+:PROPERTIES:
+:NOTER_PAGE: 81
+:END:
+***** 2.3　文本嵌入（用于句子和整篇文档）
+:PROPERTIES:
+:NOTER_PAGE: 84
+:END:
+***** 2.4　LLM之外的词嵌入
+:PROPERTIES:
+:NOTER_PAGE: 85
+:END:
+****** 2.4.1　使用预训练词嵌入
+:PROPERTIES:
+:NOTER_PAGE: 85
+:END:
+****** 2.4.2　word2vec算法与对比训练
+:PROPERTIES:
+:NOTER_PAGE: 86
+:END:
+***** 2.5　推荐系统中的嵌入
+:PROPERTIES:
+:NOTER_PAGE: 89
+:END:
+****** 2.5.1　基于嵌入的歌曲推荐
+:PROPERTIES:
+:NOTER_PAGE: 89
+:END:
+****** 2.5.2　训练歌曲嵌入模型
+:PROPERTIES:
+:NOTER_PAGE: 90
+:END:
+***** 2.6　小结
+:PROPERTIES:
+:NOTER_PAGE: 92
+:END:
+**** 第3章  LLM的内部机制
+:PROPERTIES:
+:NOTER_PAGE: 93
+:END:
+***** 3.1　Transformer模型概述
+:PROPERTIES:
+:NOTER_PAGE: 94
+:END:
+****** 3.1.1　已训练Transformer LLM的输入和输出
+:PROPERTIES:
+:NOTER_PAGE: 94
+:END:
+****** 3.1.2　前向传播的组成
+:PROPERTIES:
+:NOTER_PAGE: 96
+:END:
+****** 3.1.3　从概率分布中选择单个词元（采样/解码）
+:PROPERTIES:
+:NOTER_PAGE: 98
+:END:
+****** 3.1.4　并行词元处理和上下文长度
+:PROPERTIES:
+:NOTER_PAGE: 100
+:END:
+****** 3.1.5　通过缓存键−值加速生成过程
+:PROPERTIES:
+:NOTER_PAGE: 102
+:END:
+****** 3.1.6　Transformer块的内部结构
+:PROPERTIES:
+:NOTER_PAGE: 103
+:END:
+***** 3.2　Transformer架构的最新改进
+:PROPERTIES:
+:NOTER_PAGE: 111
+:END:
+****** 3.2.1　更高效的注意力机制
+:PROPERTIES:
+:NOTER_PAGE: 111
+:END:
+****** 3.2.2　Transformer块
+:PROPERTIES:
+:NOTER_PAGE: 115
+:END:
+****** 3.2.3　位置嵌入
+:PROPERTIES:
+:NOTER_PAGE: 117
+:END:
+****** 3.2.4　其他架构实验和改进
+:PROPERTIES:
+:NOTER_PAGE: 119
+:END:
+***** 3.3　小结
+:PROPERTIES:
+:NOTER_PAGE: 119
+:END:
+*** 第二部分 使用预训练语言模型
+:PROPERTIES:
+:NOTER_PAGE: 121
+:END:
+**** 第4章 文本分类
+:PROPERTIES:
+:NOTER_PAGE: 123
+:END:
+***** 4.1　电影评论的情感分析
+:PROPERTIES:
+:NOTER_PAGE: 124
+:END:
+***** 4.2　使用表示模型进行文本分类
+:PROPERTIES:
+:NOTER_PAGE: 125
+:END:
+***** 4.3　模型选择
+:PROPERTIES:
+:NOTER_PAGE: 126
+:END:
+***** 4.4　使用特定任务模型
+:PROPERTIES:
+:NOTER_PAGE: 128
+:END:
+***** 4.5　利用嵌入向量的分类任务
+:PROPERTIES:
+:NOTER_PAGE: 131
+:END:
+****** 4.5.1　监督分类
+:PROPERTIES:
+:NOTER_PAGE: 131
+:END:
+****** 4.5.2　没有标注数据怎么办
+:PROPERTIES:
+:NOTER_PAGE: 134
+:END:
+***** 4.6　使用生成模型进行文本分类
+:PROPERTIES:
+:NOTER_PAGE: 137
+:END:
+****** 4.6.1　使用文本到文本迁移Transformer
+:PROPERTIES:
+:NOTER_PAGE: 138
+:END:
+****** 4.6.2　使用ChatGPT进行分类
+:PROPERTIES:
+:NOTER_PAGE: 142
+:END:
+***** 4.7　小结
+:PROPERTIES:
+:NOTER_PAGE: 145
+:END:
+**** 第5章 文本聚类和主题建模
+:PROPERTIES:
+:NOTER_PAGE: 146
+:END:
+***** 5.1　ArXiv文章：计算与语言
+:PROPERTIES:
+:NOTER_PAGE: 147
+:END:
+***** 5.2　文本聚类的通用流程
+:PROPERTIES:
+:NOTER_PAGE: 148
+:END:
+****** 5.2.1　嵌入文档
+:PROPERTIES:
+:NOTER_PAGE: 148
+:END:
+****** 5.2.2　嵌入向量降维
+:PROPERTIES:
+:NOTER_PAGE: 149
+:END:
+****** 5.2.3　对降维后的嵌入向量进行聚类
+:PROPERTIES:
+:NOTER_PAGE: 151
+:END:
+****** 5.2.4　检查生成的簇
+:PROPERTIES:
+:NOTER_PAGE: 152
+:END:
+***** 5.3　从文本聚类到主题建模
+:PROPERTIES:
+:NOTER_PAGE: 154
+:END:
+****** 5.3.1　BERTopic：一个模块化主题建模框架
+:PROPERTIES:
+:NOTER_PAGE: 156
+:END:
+****** 5.3.2　添加特殊的“乐高积木块”
+:PROPERTIES:
+:NOTER_PAGE: 163
+:END:
+****** 5.3.3　文本生成的“乐高积木块”
+:PROPERTIES:
+:NOTER_PAGE: 167
+:END:
+***** 5.4　小结
+:PROPERTIES:
+:NOTER_PAGE: 170
+:END:
+**** 第6章 提示工程
+:PROPERTIES:
+:NOTER_PAGE: 172
+:END:
+***** 6.1　使用文本生成模型
+:PROPERTIES:
+:NOTER_PAGE: 172
+:END:
+****** 6.1.1　选择文本生成模型
+:PROPERTIES:
+:NOTER_PAGE: 172
+:END:
+****** 6.1.2　加载文本生成模型
+:PROPERTIES:
+:NOTER_PAGE: 173
+:END:
+****** 6.1.3　控制模型输出
+:PROPERTIES:
+:NOTER_PAGE: 175
+:END:
+***** 6.2　提示工程简介
+:PROPERTIES:
+:NOTER_PAGE: 177
+:END:
+****** 6.2.1　提示词的基本要素
+:PROPERTIES:
+:NOTER_PAGE: 177
+:END:
+****** 6.2.2　基于指令的提示词
+:PROPERTIES:
+:NOTER_PAGE: 179
+:END:
+***** 6.3　高级提示工程
+:PROPERTIES:
+:NOTER_PAGE: 181
+:END:
+****** 6.3.1　提示词的潜在复杂性
+:PROPERTIES:
+:NOTER_PAGE: 181
+:END:
+****** 6.3.2　上下文学习：提供示例
+:PROPERTIES:
+:NOTER_PAGE: 184
+:END:
+****** 6.3.3　链式提示：分解问题
+:PROPERTIES:
+:NOTER_PAGE: 185
+:END:
+***** 6.4　使用生成模型进行推理
+:PROPERTIES:
+:NOTER_PAGE: 187
+:END:
+****** 6.4.1　思维链：先思考再回答
+:PROPERTIES:
+:NOTER_PAGE: 188
+:END:
+****** 6.4.2　自洽性：采样输出
+:PROPERTIES:
+:NOTER_PAGE: 191
+:END:
+****** 6.4.3　思维树：探索中间步骤
+:PROPERTIES:
+:NOTER_PAGE: 192
+:END:
+***** 6.5　输出验证
+:PROPERTIES:
+:NOTER_PAGE: 193
+:END:
+****** 6.5.1　提供示例
+:PROPERTIES:
+:NOTER_PAGE: 194
+:END:
+****** 6.5.2　语法：约束采样
+:PROPERTIES:
+:NOTER_PAGE: 196
+:END:
+***** 6.6　小结
+:PROPERTIES:
+:NOTER_PAGE: 199
+:END:
+**** 第7章 高级文本生成技术与工具
+:PROPERTIES:
+:NOTER_PAGE: 200
+:END:
+***** 7.1　模型输入/输出：基于LangChain加载量化模型
+:PROPERTIES:
+:NOTER_PAGE: 201
+:END:
+***** 7.2　链：扩展LLM的能力
+:PROPERTIES:
+:NOTER_PAGE: 203
+:END:
+****** 7.2.1　链式架构的关键节点：提示词模板
+:PROPERTIES:
+:NOTER_PAGE: 204
+:END:
+****** 7.2.2　多提示词链式架构
+:PROPERTIES:
+:NOTER_PAGE: 206
+:END:
+***** 7.3　记忆：构建LLM的对话回溯能力
+:PROPERTIES:
+:NOTER_PAGE: 209
+:END:
+****** 7.3.1　对话缓冲区
+:PROPERTIES:
+:NOTER_PAGE: 210
+:END:
+****** 7.3.2　窗口式对话缓冲区
+:PROPERTIES:
+:NOTER_PAGE: 212
+:END:
+****** 7.3.3　对话摘要
+:PROPERTIES:
+:NOTER_PAGE: 213
+:END:
+***** 7.4　智能体：构建LLM系统
+:PROPERTIES:
+:NOTER_PAGE: 217
+:END:
+****** 7.4.1　智能体的核心机制：递进式推理
+:PROPERTIES:
+:NOTER_PAGE: 218
+:END:
+****** 7.4.2　LangChain中的ReAct实现
+:PROPERTIES:
+:NOTER_PAGE: 219
+:END:
+***** 7.5　小结
+:PROPERTIES:
+:NOTER_PAGE: 222
+:END:
+**** 第8章 语义搜索与检索增强生成
+:PROPERTIES:
+:NOTER_PAGE: 223
+:END:
+***** 8.1　语义搜索与RAG技术全景
+:PROPERTIES:
+:NOTER_PAGE: 223
+:END:
+***** 8.2　语言模型驱动的语义搜索实践
+:PROPERTIES:
+:NOTER_PAGE: 225
+:END:
+****** 8.2.1　稠密检索
+:PROPERTIES:
+:NOTER_PAGE: 225
+:END:
+****** 8.2.2　重排序
+:PROPERTIES:
+:NOTER_PAGE: 236
+:END:
+****** 8.2.3　检索评估指标体系
+:PROPERTIES:
+:NOTER_PAGE: 239
+:END:
+***** 8.3　RAG
+:PROPERTIES:
+:NOTER_PAGE: 243
+:END:
+****** 8.3.1　从搜索到RAG
+:PROPERTIES:
+:NOTER_PAGE: 244
+:END:
+****** 8.3.2　示例：使用LLM API进行基于知识的生成
+:PROPERTIES:
+:NOTER_PAGE: 245
+:END:
+****** 8.3.3　示例：使用本地模型的RAG
+:PROPERTIES:
+:NOTER_PAGE: 245
+:END:
+****** 8.3.4　高级RAG技术
+:PROPERTIES:
+:NOTER_PAGE: 247
+:END:
+****** 8.3.5　RAG效果评估
+:PROPERTIES:
+:NOTER_PAGE: 249
+:END:
+***** 8.4　小结
+:PROPERTIES:
+:NOTER_PAGE: 250
+:END:
+**** 第9章 多模态LLM
+:PROPERTIES:
+:NOTER_PAGE: 251
+:END:
+***** 9.1　视觉Transformer
+:PROPERTIES:
+:NOTER_PAGE: 252
+:END:
+***** 9.2　多模态嵌入模型
+:PROPERTIES:
+:NOTER_PAGE: 254
+:END:
+****** 9.2.1　CLIP：构建跨模态桥梁
+:PROPERTIES:
+:NOTER_PAGE: 256
+:END:
+****** 9.2.2　CLIP的跨模态嵌入生成机制
+:PROPERTIES:
+:NOTER_PAGE: 256
+:END:
+****** 9.2.3　OpenCLIP
+:PROPERTIES:
+:NOTER_PAGE: 258
+:END:
+***** 9.3　让文本生成模型具备多模态能力
+:PROPERTIES:
+:NOTER_PAGE: 263
+:END:
+****** 9.3.1　BLIP-2：跨越模态鸿沟
+:PROPERTIES:
+:NOTER_PAGE: 263
+:END:
+****** 9.3.2　多模态输入预处理
+:PROPERTIES:
+:NOTER_PAGE: 267
+:END:
+****** 9.3.3　用例1：图像描述
+:PROPERTIES:
+:NOTER_PAGE: 269
+:END:
+****** 9.3.4　用例2：基于聊天的多模态提示词
+:PROPERTIES:
+:NOTER_PAGE: 272
+:END:
+***** 9.4　小结
+:PROPERTIES:
+:NOTER_PAGE: 274
+:END:
+*** 第三部分 训练和微调语言模型
+:PROPERTIES:
+:NOTER_PAGE: 277
+:END:
+**** 第10章 构建文本嵌入模型
+:PROPERTIES:
+:NOTER_PAGE: 279
+:END:
+***** 10.1　嵌入模型
+:PROPERTIES:
+:NOTER_PAGE: 279
+:END:
+***** 10.2　什么是对比学习
+:PROPERTIES:
+:NOTER_PAGE: 281
+:END:
+***** 10.3　SBERT
+:PROPERTIES:
+:NOTER_PAGE: 283
+:END:
+***** 10.4　构建嵌入模型
+:PROPERTIES:
+:NOTER_PAGE: 285
+:END:
+****** 10.4.1　生成对比样本
+:PROPERTIES:
+:NOTER_PAGE: 285
+:END:
+****** 10.4.2　训练模型
+:PROPERTIES:
+:NOTER_PAGE: 286
+:END:
+****** 10.4.3　深入评估
+:PROPERTIES:
+:NOTER_PAGE: 289
+:END:
+****** 10.4.4　损失函数
+:PROPERTIES:
+:NOTER_PAGE: 290
+:END:
+***** 10.5　微调嵌入模型
+:PROPERTIES:
+:NOTER_PAGE: 297
+:END:
+****** 10.5.1　监督学习
+:PROPERTIES:
+:NOTER_PAGE: 297
+:END:
+****** 10.5.2　增强型SBERT
+:PROPERTIES:
+:NOTER_PAGE: 299
+:END:
+***** 10.6　无监督学习
+:PROPERTIES:
+:NOTER_PAGE: 303
+:END:
+****** 10.6.1　基于Transformer的序列去噪自编码器
+:PROPERTIES:
+:NOTER_PAGE: 304
+:END:
+****** 10.6.2　使用TSDAE进行领域适配
+:PROPERTIES:
+:NOTER_PAGE: 307
+:END:
+***** 10.7　小结
+:PROPERTIES:
+:NOTER_PAGE: 308
+:END:
+**** 第11章 为分类任务微调表示模型
+:PROPERTIES:
+:NOTER_PAGE: 309
+:END:
+***** 11.1　监督分类
+:PROPERTIES:
+:NOTER_PAGE: 309
+:END:
+****** 11.1.1　微调预训练的BERT模型
+:PROPERTIES:
+:NOTER_PAGE: 311
+:END:
+****** 11.1.2　冻结层
+:PROPERTIES:
+:NOTER_PAGE: 313
+:END:
+***** 11.2　少样本分类
+:PROPERTIES:
+:NOTER_PAGE: 318
+:END:
+****** 11.2.1　SetFit：少样本场景下的高效微调方案
+:PROPERTIES:
+:NOTER_PAGE: 318
+:END:
+****** 11.2.2　少样本分类的微调
+:PROPERTIES:
+:NOTER_PAGE: 322
+:END:
+***** 11.3　基于掩码语言建模的继续预训练
+:PROPERTIES:
+:NOTER_PAGE: 324
+:END:
+***** 11.4　命名实体识别
+:PROPERTIES:
+:NOTER_PAGE: 329
+:END:
+****** 11.4.1　数据准备
+:PROPERTIES:
+:NOTER_PAGE: 330
+:END:
+****** 11.4.2　命名实体识别的微调
+:PROPERTIES:
+:NOTER_PAGE: 335
+:END:
+***** 11.5　小结
+:PROPERTIES:
+:NOTER_PAGE: 337
+:END:
+**** 第12章 微调生成模型
+:PROPERTIES:
+:NOTER_PAGE: 338
+:END:
+***** 12.1　LLM训练三步走：预训练、监督微调和偏好调优
+:PROPERTIES:
+:NOTER_PAGE: 338
+:END:
+***** 12.2　监督微调
+:PROPERTIES:
+:NOTER_PAGE: 340
+:END:
+****** 12.2.1　全量微调
+:PROPERTIES:
+:NOTER_PAGE: 340
+:END:
+****** 12.2.2　参数高效微调
+:PROPERTIES:
+:NOTER_PAGE: 341
+:END:
+***** 12.3　使用QLoRA进行指令微调
+:PROPERTIES:
+:NOTER_PAGE: 349
+:END:
+****** 12.3.1　模板化指令数据
+:PROPERTIES:
+:NOTER_PAGE: 349
+:END:
+****** 12.3.2　模型量化
+:PROPERTIES:
+:NOTER_PAGE: 350
+:END:
+****** 12.3.3　LoRA配置
+:PROPERTIES:
+:NOTER_PAGE: 351
+:END:
+****** 12.3.4　训练配置
+:PROPERTIES:
+:NOTER_PAGE: 352
+:END:
+****** 12.3.5　训练
+:PROPERTIES:
+:NOTER_PAGE: 353
+:END:
+****** 12.3.6　合并权重
+:PROPERTIES:
+:NOTER_PAGE: 354
+:END:
+***** 12.4　评估生成模型
+:PROPERTIES:
+:NOTER_PAGE: 354
+:END:
+****** 12.4.1　词级指标
+:PROPERTIES:
+:NOTER_PAGE: 355
+:END:
+****** 12.4.2　基准测试
+:PROPERTIES:
+:NOTER_PAGE: 355
+:END:
+****** 12.4.3　排行榜
+:PROPERTIES:
+:NOTER_PAGE: 356
+:END:
+****** 12.4.4　自动评估
+:PROPERTIES:
+:NOTER_PAGE: 357
+:END:
+****** 12.4.5　人工评估
+:PROPERTIES:
+:NOTER_PAGE: 357
+:END:
+***** 12.5　偏好调优、对齐
+:PROPERTIES:
+:NOTER_PAGE: 358
+:END:
+***** 12.6　使用奖励模型实现偏好评估自动化
+:PROPERTIES:
+:NOTER_PAGE: 359
+:END:
+****** 12.6.1　奖励模型的输入和输出
+:PROPERTIES:
+:NOTER_PAGE: 360
+:END:
+****** 12.6.2　训练奖励模型
+:PROPERTIES:
+:NOTER_PAGE: 361
+:END:
+****** 12.6.3　训练无奖励模型
+:PROPERTIES:
+:NOTER_PAGE: 364
+:END:
+***** 12.7　使用DPO进行偏好调优
+:PROPERTIES:
+:NOTER_PAGE: 365
+:END:
+****** 12.7.1　对齐数据的模板化
+:PROPERTIES:
+:NOTER_PAGE: 365
+:END:
+****** 12.7.2　模型量化
+:PROPERTIES:
+:NOTER_PAGE: 366
+:END:
+****** 12.7.3　训练配置
+:PROPERTIES:
+:NOTER_PAGE: 367
+:END:
+****** 12.7.4　训练
+:PROPERTIES:
+:NOTER_PAGE: 368
+:END:
+***** 12.8　小结
+:PROPERTIES:
+:NOTER_PAGE: 369
+:END:
+*** 附录A
+:PROPERTIES:
+:NOTER_PAGE: 370
+:END:
+**** 图解DeepSeek-R1
+:PROPERTIES:
+:NOTER_PAGE: 370
+:END:
+**** 后记
+**** 链接资源
+:PROPERTIES:
+:NOTER_PAGE: 383
+:END:
+**** 大模型面试题200问
+:PROPERTIES:
+:NOTER_PAGE: 397
+:END:
